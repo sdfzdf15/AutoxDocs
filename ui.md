@@ -1868,7 +1868,7 @@ $ui.seekbar.setOnSeekBarChangeListener({
 
 参见 Android [Spinner](https://developer.android.google.cn/reference/android/widget/Spinner)
 
-`spinnerMode`:
+## spinnerMode:
 
 -   {string}
 
@@ -1877,92 +1877,92 @@ $ui.seekbar.setOnSeekBarChangeListener({
 -   `dialog` 使用对话框模式菜单来选择 spinner 选项。
 -   `dropdown`使用下拉模式菜单来选择 spinner 选项。
 
-`dropDownHorizontalOffset`:
+## dropDownHorizontalOffset:
 
 -   {string}
 
 为 spinner 的选择弹出窗口设置水平偏移。仅在 spinnerMode=`dropdown`时有效。
 
-`dropDownVerticalOffset`:
+## dropDownVerticalOffset:
 
 -   {string}
 
 为 spinner 的选择弹出窗口设置垂直偏移。仅在 spinnerMode=`dropdown`时有效。
 
-`dropDownWidth`:
+## dropDownWidth:
 
 -   {string}
 
 设置 spinner 的选择弹出窗口的宽度。仅在 spinnerMode=`dropdown`时有效。
 
-`popupBackground`:
+## popupBackground:
 
 -   {string}
 
 为 spinner 的选择弹出窗口设置背景。仅在 spinnerMode=`dropdown`时有效。
 
-`prompt`：
+## prompt:
 
 -   {string}
 
 设置显示对话框时显示的提示。
 
-`textStyle`:
+## textStyle:
 
 -   {string}
 
 设置 spinner 当前被选择的项目文本的样式，例如`bold`(加粗), `italic`(斜体)等。
 
-`textColor`:
+## textColor:
 
 -   {string}
 
 设置 spinner 当前被选择的项目文本的颜色，例如`bold`(加粗), `italic`(斜体)等。
 
-`textSize`:
+## textSize:
 
 -   {string}
 
 设置 spinner 当前被选择的项目文本的字体尺寸大小。
 
-`entries`:
+## entries:
 
 -   {string}
 
 下拉菜单的选项具体内容。若有多个选项，可使用|隔开，例如 entries="选项 1|选项 2|选项 3"。
 
-`entryTextStyle`:
+## entryTextStyle:
 
 -   {string}
 
 下拉菜单的选项具体内容的文本样式。
 
-`entryTextColor`:
+## entryTextColor:
 
 -   {string}
 
 下拉菜单的选项具体内容的文本颜色。
 
-`entryTextSize`:
+## entryTextSize:
 
 -   {string}
 
 下拉菜单的选项具体内容的字体尺寸大小。
 
-`setSelection(position)`:
+## setSelection:
 
 -   {number}
 
 设置 spinner 当前被选择的项目的索引位置。
 
-`getSelectedItemPosition()`:
+## getSelectedItemPosition:
 
 -   {number}
 
 获取 spinner 当前被选择的项目的索引位置。
 
 
-`getSelectedItem()`:
+## getSelectedItem:
 
 -   {string}
 
@@ -1996,6 +1996,26 @@ ui.post(()=>{
         log("设置spinner下拉高度失败:"+e);
     }
 },200);
+
+
+/* ============ 原生 OnItemSelectedListener============ */
+/**
+ * spinner 选项选择事件。
+ * @param parent spinner 控件。
+ * @param view 选中的选项视图。
+ * @param position 选中的选项索引位置。
+ * @param id 选中的选项 ID。
+ */
+var first = true;// 初始化标志位，用于过滤初始化回调(创建监听时会触发一次)
+ui.sp_page.setOnItemSelectedListener({
+    onItemSelected: function (parent, view, position, id) {
+        if (first) { first = false; return; }  // 同上，过滤初始化回调
+        // parent.getItemAtPosition(position) 就是选项文本（返回值为 Object）
+        // parent.getItemId(position) 就是选项 ID
+        var text = parent.getItemAtPosition(position).toString();// 选项文本
+        toast("sp_page 选了：" + text + "，位置：" + position);
+    }
+});
 ```
 
 # 时间选择控件: timepicker
