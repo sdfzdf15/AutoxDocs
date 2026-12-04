@@ -55,8 +55,8 @@ toastLog(JSON.stringify(res))
 - `img` {Image} 图片
 - `cpuThreadNum` {Number} 识别使用的 CPU 核心数量，默认 `0`（由引擎自动决定）
 - `useSlim` {Boolean} 识别输入尺寸，可选值：
-  - `true` 输入尺寸 320，速度更快，**默认**
-  - `false` 输入尺寸 512，精度更高
+  - `true` 输入尺寸 320`(IMAGE_SIZE_SLIM)`，速度更快，**默认**
+  - `false` 输入尺寸 512`(IMAGE_SIZE_FULL)`，精度更高
 - `return` {Array} 字符串数组
 
 只返回文本识别信息
