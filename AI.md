@@ -55,7 +55,7 @@ toastLog(JSON.stringify(res))
 - `img` {Image} 图片
 - `cpuThreadNum` {Number} 识别使用的 CPU 核心数量，默认 `0`（由引擎自动决定）
 - `useSlim` {Boolean} 识别输入尺寸，可选值：
-  - `true` 输入尺寸 320`(IMAGE_SIZE_SLIM)`，速度更快，**默认**
+  - `true` 输入尺寸 320，速度更快，**默认**
   - `false` 输入尺寸 512`(IMAGE_SIZE_FULL)`，精度更高
 - `return` {Array} 字符串数组
 
@@ -82,7 +82,7 @@ paddle.initOcr("/sdcard/myModel");   // 用自定义模型初始化
 **6.6.0 新增**
 - `config` {Object} 配置对象，支持以下字段：
   - `modelPath` {String} 自定义模型路径（绝对路径），设置后 `useSlim` 视为 `false`
-  - `useSlim` {Boolean} 输入尺寸，`true`=320 / `false`=512，默认 `true`
+  - `useSlim` {Boolean} 输入尺寸，`true`=320`(IMAGE_SIZE_SLIM)` / `false`=512`(IMAGE_SIZE_FULL)`，默认 `true`
   - `cpuThreadNum` {Number} CPU 核心数，默认 `0`（自动）
   - `scoreThreshold` {Number} 置信度阈值，默认 `0.5`
   - `device` {String} 推理设备，可选 `"CPU"`（默认）、`"GPU"`、`"Vulkan"`
