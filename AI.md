@@ -23,8 +23,8 @@ let result = paddle.ocr(img, myModelPath)
 - `img` {Image} 图片
 - `cpuThreadNum` {Number} 识别使用的 CPU 核心数量，默认 `0`（由引擎自动决定）
 - `useSlim` {Boolean} 识别输入尺寸，可选值：
-  - `true` 输入尺寸 320，速度更快，**默认**
-  - `false` 输入尺寸 512，精度更高
+  - `true` 输入尺寸 320，速度更快，**默认** 
+  - `false` 输入尺寸 512，精度更高 
 - `return` {Array}
 
 > 6.6.0 起模型统一为 `ocr_v5_for_cpu`，`useSlim` 仅切换输入尺寸（320 / 512），不再切换模型目录。
