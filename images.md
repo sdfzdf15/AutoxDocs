@@ -793,7 +793,7 @@ let img = captureScreen();
 // 灰度化图片
 let gray = images.grayscale(img);
 // 找圆
-let arr = findCircles(gray, {
+let arr = images.findCircles(gray, {
     dp: 1,
     minDst: 80,
     param1: 100,
