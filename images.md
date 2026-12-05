@@ -439,6 +439,48 @@ images.save(clip, "/sdcard/clip.png");
 
 把Mat对象转换为Image对象。
 
+## images.canny(img, threshold1, threshold2[, apertureSize = 3, L2gradient = false])
+**[v6.6.0新增]**
+* `img` {Image} 图片（建议先灰度化）
+* `threshold1` {number} 低阈值
+* `threshold2` {number} 高阈值
+* `apertureSize` {number} Sobel算子的孔径大小，默认为3
+* `L2gradient` {boolean} 是否使用L2梯度计算，默认为false
+* 返回 {Image}
+
+对图片进行Canny边缘检测，返回一张二值边缘图（边缘为白色，背景为黑色）。
+
+建议先灰度化再检测：
+```js
+let gray = images.grayscale(captureScreen());
+let edges = images.canny(gray, 50, 150);
+```
+
+参见OpenCV文档[Canny](https://docs.opencv.org/4.x/dd/d1a/group__imgproc__feature.html#ga04723e007ed888ddf11d9ba04e2232de)。
+
+## images.drawContours(img, contours[, contourIdx = -1, color, thickness = 2])
+**[v6.6.0新增]**
+* `img` {Image} 要绘制的图片
+* `contours` {Array} `images.findContours`返回的轮廓数组
+* `contourIdx` {number} 要绘制的轮廓索引，`-1`表示绘制所有轮廓，默认为-1
+* `color` {string} | {number} 绘制颜色，默认为绿色`"#00FF00"`
+* `thickness` {number} 线条粗细，默认为2
+* 返回 {Image}
+
+把轮廓绘制到图片img上（直接修改img并返回）。通常用于调试，查看轮廓检测的位置是否正确。
+
+示例：
+```js
+let img = images.captureScreen();
+let gray = images.grayscale(img);
+let edges = images.canny(gray, 50, 150);
+let contours = images.findContours(edges, { minArea: 200 });
+images.drawContours(img, contours, -1, "#FF0000", 2);
+img.saveTo("/sdcard/contours.png");
+```
+
+参见OpenCV文档[drawContours](https://docs.opencv.org/4.x/d6/d6e/group__imgproc__draw.html#ga746c0625f1781f1ffc9056259103edbc)。
+
 ## 找图找色
 
 ## images.requestScreenCapture([landscape])
@@ -804,6 +846,45 @@ let arr = images.findCircles(gray, {
 // 回收图片
 gray.recycle();
 ```
+
+## images.findContours(img[, options])
+**[v6.6.0新增]**
+* `img` {Image} 图片（通常为二值图，如`images.canny`或`images.threshold`的输出）
+* `options` {Object} 选项包括：
+    * `mode` {string} 轮廓检索模式，默认为`"EXTERNAL"`，可选的值有：
+        * `EXTERNAL` 只检索最外层轮廓
+        * `LIST` 检索所有轮廓，不建立层级关系
+        * `TREE` 检索所有轮廓并建立完整层级关系
+        * `CCOMP` 检索所有轮廓并建立两级层级关系
+    * `method` {string} 轮廓近似方法，默认为`"SIMPLE"`，可选的值有：
+        * `SIMPLE` 压缩水平、垂直、对角线段，只保留端点
+        * `NONE` 保留轮廓上的所有点
+    * `region` {Array} 找轮廓区域。参见`findColor`函数关于region的说明。
+    * `minArea` {number} 最小面积过滤，小于该面积的轮廓将被忽略，默认为0
+    * `maxArea` {number} 最大面积过滤，大于该面积的轮廓将被忽略，默认不限制
+* 返回 {Array} 轮廓对象数组
+
+在图片中查找轮廓，返回找到的所有轮廓。每个轮廓对象包含：
+* `index` {number} 轮廓索引
+* `points` {Array} 轮廓的点数组，每个元素为`{x, y}`（绝对坐标）
+* `area` {number} 轮廓面积
+* `bounds` {Object} 轮廓的外接矩形，包含`left`、`top`、`right`、`bottom`
+
+示例：
+```js
+let img = images.captureScreen();
+let gray = images.grayscale(img);
+let edges = images.canny(gray, 50, 150);
+let contours = images.findContours(edges, {
+    mode: "EXTERNAL",
+    minArea: 100
+});
+for (let c of contours) {
+    log("面积=" + c.area + " 矩形=" + JSON.stringify(c.bounds));
+}
+```
+
+参见OpenCV文档[findContours](https://docs.opencv.org/4.x/d3/dc0/group__imgproc__shape.html#gadf1ad6a0b82947fa1fe3c3d497f260e0)。
 
 # MatchingResult
 **[v4.1.0新增]**
