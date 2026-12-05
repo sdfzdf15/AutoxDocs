@@ -19,37 +19,6 @@ let myModelPath = files.path("./models");
 let result = paddle.ocr(img, myModelPath)
 ```
 
-## paddle.ocr(img[, cpuThreadNum][, useSlim])
-- `img` {Image} 图片
-- `cpuThreadNum` {Number} 识别使用的 CPU 核心数量，默认 `0`（由引擎自动决定）
-- `useSlim` {Boolean} 识别输入尺寸，可选值：
-  - `true` 输入尺寸 320，速度更快，**默认** 
-  - `false` 输入尺寸 512，精度更高 
-- `return` {Array}
-
-> 6.6.0 起模型统一为 `ocr_v5_for_cpu`，`useSlim` 仅切换输入尺寸（320 / 512），不再切换模型目录。
-
-高精度识别，返回值包含坐标、置信度、耗时
-```js
-let res = paddle.ocr(img);
-toastLog(JSON.stringify(res))
-```
-返回值示例
-```json
-[{
-	"bounds": {
-		"bottom": 535,
-		"left": 348,
-		"right": 631,
-		"top": 384
-	},
-	"confidence": 0.9808736,
-	"inferenceTime": 188.0,
-	"preprocessTime": 53.0,
-	"text": "约定"
-}]
-```
-> `words` 字段已废弃（6.6.0 起），请改用 `text`；为兼容旧脚本仍保留 `words`，其值等于 `text`。
 
 ## paddle.ocrText(img[, cpuThreadNum][, useSlim])
 - `img` {Image} 图片
