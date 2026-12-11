@@ -171,7 +171,8 @@ img.recycle();
 
 ```js
 let solid = images.create(400, 200);
-//let solid = images.create(400, 200, "#FFFFFF");
+//let solid = images.create(400, 200, "#000000");
+//let solid = images.create(400, 200, -16777216);
 images.drawContours(solid, contours, -1, "#FFFFFF", -1);
 solid.saveTo("/sdcard/solid.png");
 ```
