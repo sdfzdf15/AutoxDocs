@@ -170,8 +170,8 @@ img.recycle();
 创建一张指定宽高的纯色图片。常用于生成空白底图，再在上面绘制轮廓等。例如先创建一张纯黑底图，再用 `drawContours` 把轮廓填充实心：
 
 ```js
-let solid = images.create(400, 200);//透明黑（RGBA 全 0）
-//let solid = images.create(400, 200, "#000000");//不透明黑
+let solid = images.create(400, 200, "#000000");//不透明黑
+//let solid = images.create(400, 200);//透明黑（RGBA 全 0）
 //let solid = images.create(400, 200, -16777216);//不透明黑
 images.drawContours(solid, contours, -1, "#FFFFFF", -1);
 solid.saveTo("/sdcard/solid.png");
