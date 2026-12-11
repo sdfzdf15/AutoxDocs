@@ -464,7 +464,7 @@ let edges = images.canny(gray, 50, 150);
 * `contours` {Array} `images.findContours`返回的轮廓数组
 * `contourIdx` {number} 要绘制的轮廓索引，`-1`表示绘制所有轮廓，默认为-1
 * `color` {string} | {number} 绘制颜色，默认为绿色`"#00FF00"`
-* `thickness` {number} 线条粗细，默认为2
+* `thickness` {number} 线条粗细，默认为2 ,`-1` 会 填充轮廓内部 （实心填充）
 * 返回 {Image}
 
 把轮廓绘制到图片img上（直接修改img并返回）。通常用于调试，查看轮廓检测的位置是否正确。
