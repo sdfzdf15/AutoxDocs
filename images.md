@@ -160,6 +160,22 @@ img.recycle();
 
 ## 图片处理
 
+## images.create(width, height[, color])
+**[v6.6.0新增]**
+* `width` {number} 图片宽度
+* `height` {number} 图片高度
+* `color` {string} | {number} 填充颜色，省略时为纯黑（全0）
+* 返回 {Image}
+
+创建一张指定宽高的纯色图片。常用于生成空白底图，再在上面绘制轮廓等。例如先创建一张纯黑底图，再用 `drawContours` 把轮廓填充实心：
+
+```js
+let solid = images.create(400, 200);
+//let solid = images.create(400, 200, "#FFFFFF");
+images.drawContours(solid, contours, -1, "#FFFFFF", -1);
+solid.saveTo("/sdcard/solid.png");
+```
+
 ## images.read(path)
 * `path` {string} 图片路径
 
@@ -439,6 +455,17 @@ images.save(clip, "/sdcard/clip.png");
 
 把Mat对象转换为Image对象。
 
+## images.imageToMat(img)
+**[v6.6.0新增]**
+* `img` {Image} 图片
+* 返回 {Mat} OpenCV的Mat对象
+
+把Image对象转换为OpenCV的Mat对象，与 `images.matToImage` 互逆。当需要直接调用 `Imgproc.*` 等原生OpenCV函数时，可用此函数拿到Mat。
+
+```js
+let mat = images.imageToMat(captureScreen());
+```
+
 ## images.canny(img, threshold1, threshold2[, apertureSize = 3, L2gradient = false])
 **[v6.6.0新增]**
 * `img` {Image} 图片（建议先灰度化）
@@ -457,6 +484,34 @@ let edges = images.canny(gray, 50, 150);
 ```
 
 参见OpenCV文档[Canny](https://docs.opencv.org/4.x/dd/d1a/group__imgproc__feature.html#ga04723e007ed888ddf11d9ba04e2232de)。
+
+## images.getStructuringElement(shape, size)
+**[v6.6.0新增]**
+* `shape` {string} | {number} 结构元形状，可选 `"RECT"`（矩形）、`"CROSS"`（十字）、`"ELLIPSE"`（椭圆），也可直接传 `Imgproc.MORPH_RECT` 等常量
+* `size` {Array} | {number} 结构元尺寸，如 `[3, 3]` 或 `3`
+* 返回 {Mat} 结构元（核）
+
+生成形态学运算的结构元（核），配合 `images.morphologyEx` 使用。
+
+## images.morphologyEx(img, op, kernel[, iterations = 1])
+**[v6.6.0新增]**
+* `img` {Image} 输入图片（通常是二值边缘图）
+* `op` {string} | {number} 形态学运算类型，可选 `"ERODE"`、`"DILATE"`、`"OPEN"`、`"CLOSE"`、`"GRADIENT"`、`"TOPHAT"`、`"BLACKHAT"`，也可直接传 `Imgproc.MORPH_CLOSE` 等常量
+* `kernel` {Mat} 结构元，由 `images.getStructuringElement` 生成
+* `iterations` {number} 迭代次数，默认为1
+* 返回 {Image}
+
+对图片进行形态学运算。最常用的是 `"CLOSE"`（闭运算，先膨胀后腐蚀），用于桥接二值边缘图中的断裂缝隙，使轮廓闭合以便后续填充实心。
+
+例如把Canny边缘图的断裂边缘桥接成闭合轮廓：
+
+```js
+let edges = images.canny(gray, 50, 150);
+let kernel = images.getStructuringElement("RECT", [3, 3]);
+let closed = images.morphologyEx(edges, "CLOSE", kernel);
+```
+
+参见OpenCV文档[morphologyEx](https://docs.opencv.org/4.x/d4/d86/group__imgproc__filter.html#ga67493776e3ad1a3df63883829375201f)。
 
 ## images.drawContours(img, contours[, contourIdx = -1, color, thickness = 2])
 **[v6.6.0新增]**
